@@ -1,0 +1,62 @@
+project:
+  brand: "Confidential"
+  category: "Beverages"
+  market: "US"
+  random_seed: 42
+
+time:
+  start_date: "2019-01-07"  # Monday; weekly data
+  periods: 156               # 3 years of weekly data
+  freq: "W-MON"
+
+channels:
+  - name: tv
+    adstock_alpha: 0.6
+    saturation_alpha: 1.5
+    saturation_gamma: 0.6
+  - name: digital
+    adstock_alpha: 0.5
+    saturation_alpha: 1.2
+    saturation_gamma: 0.7
+  - name: search
+    adstock_alpha: 0.3
+    saturation_alpha: 0.9
+    saturation_gamma: 0.9
+  - name: social
+    adstock_alpha: 0.4
+    saturation_alpha: 1.0
+    saturation_gamma: 0.8
+  - name: ooh
+    adstock_alpha: 0.7
+    saturation_alpha: 1.8
+    saturation_gamma: 0.5
+  - name: trade
+    adstock_alpha: 0.2
+    saturation_alpha: 1.1
+    saturation_gamma: 0.8
+
+controls:
+  include_price_discount: true
+  include_distribution: true
+  include_competitor_activity: true
+
+splits:
+  train_weeks: 130
+  test_weeks: 26
+
+model:
+  type: ridge
+  alpha_grid: [0.1, 0.3, 1.0, 3.0, 10.0]
+  time_series_cv_folds: 4
+
+optimization:
+  total_budget: 5_000_000
+  min_channel_share: 0.05
+  max_channel_share: 0.50
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  outputs_dir: "outputs"
+  plots_dir: "outputs/plots"
+  reports_dir: "outputs/reports"
